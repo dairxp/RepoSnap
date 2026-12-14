@@ -1,4 +1,4 @@
-/* Variables globales de diseno AdminLTE para RepoSnap */
+/* Variables globales de diseno AdminLTE plano para RepoSnap */
 :root {
   /* Colores principales y semanticos solidos */
   --color-primary: #007bff;
@@ -57,18 +57,14 @@
   --color-border-strong: #ced4da;
   --color-border-dark: #4b545c;
   --color-focus-ring: #007bff;
-  --color-focus-outline: rgba(0, 123, 255, 0.25);
-  --color-danger-outline: rgba(220, 53, 69, 0.25);
 
-  /* Geometria rectangular y bordes planos */
+  /* Geometria rectangular sin sombras */
   --radius-none: 0;
   --border-width: 1px;
-  --border-accent-width: 3px;
-  --shadow-card: 0 0 1px rgba(0, 0, 0, 0.125), 0 1px 3px rgba(0, 0, 0, 0.16);
   --shadow-none: none;
 
   /* Tipografia */
-  --font-sans: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
@@ -86,15 +82,15 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
 
-  --navbar-height: 56px;
+  --navbar-height: 64px;
   --sidebar-width: 340px;
-  --control-height: 38px;
-  --control-height-sm: 31px;
-  --control-height-lg: 46px;
+  --control-height: 40px;
+  --control-height-sm: 32px;
+  --control-height-lg: 48px;
   --transition-fast: 0.15s ease-in-out;
 }
 
-/* Reinicio global con esquinas rectas en todos los elementos */
+/* Reinicio global con esquinas rectas y sin sombras */
 *,
 *::before,
 *::after {
@@ -124,7 +120,7 @@ h5,
 h6 {
   margin-top: 0;
   margin-bottom: var(--space-2);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
   color: var(--color-text-primary);
 }
@@ -152,6 +148,7 @@ textarea {
   font-size: inherit;
   line-height: inherit;
   border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
 }
 
 img,
@@ -172,10 +169,12 @@ svg {
   height: var(--navbar-height);
   background-color: var(--color-bg-navbar);
   border-bottom: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-none);
+  background-image: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-6);
 }
 
 .app-brand {
@@ -185,24 +184,12 @@ svg {
   color: var(--color-text-primary);
   font-size: var(--font-size-lg);
   font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-.app-brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  background-color: var(--color-primary);
-  color: var(--color-primary-contrast);
-  font-size: var(--font-size-xs);
-  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .app-main {
   flex: 1 1 auto;
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-8) var(--space-6);
 }
 
 .app-container {
@@ -211,58 +198,52 @@ svg {
   margin: 0 auto;
 }
 
-/* Tarjetas administrativas de AdminLTE */
+/* Paneles y tarjetas administrativas planas */
 .card {
   background-color: var(--color-bg-surface);
+  background-image: none;
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-none);
-  box-shadow: var(--shadow-card);
-  margin-bottom: var(--space-4);
-}
-
-.card-primary {
-  border-top: var(--border-accent-width) solid var(--color-primary);
-}
-
-.card-dark {
-  border-top: var(--border-accent-width) solid var(--color-dark);
+  box-shadow: var(--shadow-none);
+  margin-bottom: var(--space-6);
 }
 
 .card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
   background-color: var(--color-bg-surface);
+  background-image: none;
   border-bottom: var(--border-width) solid var(--color-border);
 }
 
 .card-title {
   margin: 0;
   font-size: var(--font-size-base);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-text-primary);
 }
 
 .card-body {
-  padding: var(--space-4);
+  padding: var(--space-6);
 }
 
 .card-footer {
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-4) var(--space-6);
   background-color: var(--color-bg-muted);
   border-top: var(--border-width) solid var(--color-border);
 }
 
-/* Botones rectangulares de colores solidos */
+/* Botones rectangulares de colores solidos sin sombras */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   min-height: var(--control-height);
-  padding: 0.375rem 0.75rem;
+  padding: 0.5rem 1rem;
   font-family: var(--font-sans);
   font-size: var(--font-size-sm);
   font-weight: 600;
@@ -285,11 +266,13 @@ svg {
 
 .btn:hover {
   text-decoration: none;
+  box-shadow: var(--shadow-none);
 }
 
 .btn:focus-visible {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 1px;
+  box-shadow: var(--shadow-none);
 }
 
 .btn:disabled,
@@ -442,7 +425,7 @@ svg {
 
 .btn-lg {
   min-height: var(--control-height-lg);
-  padding: 0.5rem 1rem;
+  padding: 0.625rem 1.25rem;
   font-size: var(--font-size-base);
 }
 
@@ -451,7 +434,7 @@ svg {
   width: 100%;
 }
 
-/* Campos de entrada y controles de formulario rectangulares */
+/* Campos de entrada y controles de formulario rectangulares sin sombras */
 .form-group {
   margin-bottom: var(--space-4);
 }
@@ -462,7 +445,7 @@ svg {
 
 .form-label {
   display: block;
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-2);
   font-size: var(--font-size-sm);
   font-weight: 600;
   color: var(--color-text-primary);
@@ -470,14 +453,14 @@ svg {
 
 .form-hint {
   display: block;
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
 
 .form-error {
   display: block;
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
   font-size: var(--font-size-xs);
   font-weight: 600;
   color: var(--color-danger);
@@ -487,7 +470,7 @@ svg {
   display: block;
   width: 100%;
   min-height: var(--control-height);
-  padding: 0.375rem 0.75rem;
+  padding: 0.5rem 0.75rem;
   font-family: var(--font-sans);
   font-size: var(--font-size-sm);
   font-weight: 400;
@@ -500,7 +483,7 @@ svg {
   box-shadow: var(--shadow-none);
   transition:
     border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
+    background-color var(--transition-fast);
 }
 
 .form-control::placeholder {
@@ -513,7 +496,12 @@ svg {
   background-color: var(--color-bg-surface);
   border-color: var(--color-primary);
   outline: 0;
-  box-shadow: 0 0 0 2px var(--color-focus-outline);
+  box-shadow: var(--shadow-none);
+}
+
+.form-control:focus-visible {
+  outline: 1px solid var(--color-primary);
+  outline-offset: 0;
 }
 
 .form-control:disabled,
@@ -530,7 +518,12 @@ svg {
 
 .form-control.is-invalid:focus {
   border-color: var(--color-danger);
-  box-shadow: 0 0 0 2px var(--color-danger-outline);
+  box-shadow: var(--shadow-none);
+}
+
+.form-control.is-invalid:focus-visible {
+  outline: 1px solid var(--color-danger);
+  outline-offset: 0;
 }
 
 .form-control-sm {
@@ -541,7 +534,7 @@ svg {
 
 .form-control-lg {
   min-height: var(--control-height-lg);
-  padding: 0.5rem 1rem;
+  padding: 0.625rem 1rem;
   font-size: var(--font-size-base);
 }
 
@@ -580,19 +573,29 @@ svg {
   z-index: 2;
 }
 
+.input-group > .btn {
+  position: relative;
+  z-index: 1;
+}
+
+.input-group > .btn:focus-visible {
+  z-index: 2;
+}
+
 .input-group-text {
   display: flex;
   align-items: center;
-  padding: 0.375rem 0.75rem;
+  padding: 0.5rem 0.875rem;
   font-size: var(--font-size-sm);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.5;
   color: var(--color-text-secondary);
   text-align: center;
   white-space: nowrap;
-  background-color: var(--color-bg-subtle);
+  background-color: var(--color-bg-muted);
   border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
 }
 
 .input-group > .input-group-text:first-child {
@@ -623,6 +626,7 @@ svg {
   background-color: var(--color-bg-surface);
   border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
   cursor: pointer;
   position: relative;
   transition:
@@ -676,6 +680,7 @@ svg {
   background-color: var(--color-bg-surface);
   border: var(--border-width) solid var(--color-border-strong);
   border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
   cursor: pointer;
 }
 
@@ -689,17 +694,51 @@ svg {
   border-radius: var(--radius-none);
 }
 
-/* Etiquetas y alertas rectangulares */
+.form-range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  padding: 0;
+  background-color: var(--color-bg-subtle);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-none);
+  cursor: pointer;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 18px;
+  background-color: var(--color-primary);
+  border: 0;
+  border-radius: var(--radius-none);
+  cursor: pointer;
+}
+
+.form-range::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  background-color: var(--color-primary);
+  border: 0;
+  border-radius: var(--radius-none);
+  cursor: pointer;
+}
+
+/* Etiquetas y alertas rectangulares sin sombras */
 .badge {
   display: inline-block;
-  padding: 0.2em 0.45em;
+  padding: 0.25em 0.55em;
   font-size: var(--font-size-xs);
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.1;
   text-align: center;
   white-space: nowrap;
   vertical-align: baseline;
   border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
+  background-image: none;
 }
 
 .badge-primary {
@@ -720,22 +759,37 @@ svg {
 .alert {
   padding: var(--space-3) var(--space-4);
   margin-bottom: var(--space-4);
-  border: var(--border-width) solid transparent;
-  border-left-width: var(--border-accent-width);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-none);
+  background-color: var(--color-bg-surface);
+  background-image: none;
+  box-shadow: var(--shadow-none);
   font-size: var(--font-size-sm);
 }
 
 .alert-info {
-  background-color: var(--color-bg-surface);
-  border-color: var(--color-border);
-  border-left-color: var(--color-info);
+  border-color: var(--color-info);
   color: var(--color-text-primary);
 }
 
 .alert-danger {
-  background-color: var(--color-bg-surface);
-  border-color: var(--color-border);
-  border-left-color: var(--color-danger);
+  border-color: var(--color-danger);
   color: var(--color-danger);
+}
+
+@media (max-width: 640px) {
+  .app-navbar {
+    padding: 0 var(--space-4);
+  }
+
+  .app-main {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .card-header,
+  .card-body,
+  .card-footer {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
 }
