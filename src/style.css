@@ -1,0 +1,741 @@
+/* Variables globales de diseno AdminLTE para RepoSnap */
+:root {
+  /* Colores principales y semanticos solidos */
+  --color-primary: #007bff;
+  --color-primary-hover: #0069d9;
+  --color-primary-active: #0062cc;
+  --color-primary-contrast: #ffffff;
+
+  --color-secondary: #6c757d;
+  --color-secondary-hover: #5a6268;
+  --color-secondary-active: #545b62;
+  --color-secondary-contrast: #ffffff;
+
+  --color-success: #28a745;
+  --color-success-hover: #218838;
+  --color-success-active: #1e7e34;
+  --color-success-contrast: #ffffff;
+
+  --color-info: #17a2b8;
+  --color-info-hover: #138496;
+  --color-info-active: #117a8b;
+  --color-info-contrast: #ffffff;
+
+  --color-warning: #ffc107;
+  --color-warning-hover: #e0a800;
+  --color-warning-active: #d39e00;
+  --color-warning-contrast: #212529;
+
+  --color-danger: #dc3545;
+  --color-danger-hover: #c82333;
+  --color-danger-active: #bd2130;
+  --color-danger-contrast: #ffffff;
+
+  --color-dark: #343a40;
+  --color-dark-hover: #23272b;
+  --color-dark-active: #1d2124;
+  --color-dark-contrast: #ffffff;
+
+  /* Fondos y superficies */
+  --color-bg-app: #f4f6f9;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #e9ecef;
+  --color-bg-muted: #f8f9fa;
+  --color-bg-navbar: #ffffff;
+  --color-bg-sidebar: #343a40;
+  --color-bg-sidebar-hover: #495057;
+
+  /* Colores de texto */
+  --color-text-primary: #212529;
+  --color-text-secondary: #495057;
+  --color-text-muted: #6c757d;
+  --color-text-inverse: #ffffff;
+  --color-text-sidebar: #c2c7d0;
+
+  /* Bordes y estados de enfoque */
+  --color-border: #dee2e6;
+  --color-border-strong: #ced4da;
+  --color-border-dark: #4b545c;
+  --color-focus-ring: #007bff;
+  --color-focus-outline: rgba(0, 123, 255, 0.25);
+  --color-danger-outline: rgba(220, 53, 69, 0.25);
+
+  /* Geometria rectangular y bordes planos */
+  --radius-none: 0;
+  --border-width: 1px;
+  --border-accent-width: 3px;
+  --shadow-card: 0 0 1px rgba(0, 0, 0, 0.125), 0 1px 3px rgba(0, 0, 0, 0.16);
+  --shadow-none: none;
+
+  /* Tipografia */
+  --font-sans: 'Source Sans 3', 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --line-height-base: 1.5;
+
+  /* Espaciado y dimensiones de interfaz */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --navbar-height: 56px;
+  --sidebar-width: 340px;
+  --control-height: 38px;
+  --control-height-sm: 31px;
+  --control-height-lg: 46px;
+  --transition-fast: 0.15s ease-in-out;
+}
+
+/* Reinicio global con esquinas rectas en todos los elementos */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: var(--radius-none);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--color-bg-app);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  border-radius: var(--radius-none);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Estructura base de la aplicacion estilo AdminLTE */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-app);
+}
+
+.app-navbar {
+  height: var(--navbar-height);
+  background-color: var(--color-bg-navbar);
+  border-bottom: var(--border-width) solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-4);
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.app-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+}
+
+.app-main {
+  flex: 1 1 auto;
+  padding: var(--space-5) var(--space-4);
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* Tarjetas administrativas de AdminLTE */
+.card {
+  background-color: var(--color-bg-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--space-4);
+}
+
+.card-primary {
+  border-top: var(--border-accent-width) solid var(--color-primary);
+}
+
+.card-dark {
+  border-top: var(--border-accent-width) solid var(--color-dark);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-bg-surface);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.card-title {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.card-body {
+  padding: var(--space-4);
+}
+
+.card-footer {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-bg-muted);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+/* Botones rectangulares de colores solidos */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0.375rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+  cursor: pointer;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-none);
+  background-image: none;
+  box-shadow: var(--shadow-none);
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.btn:disabled,
+.btn.is-disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: var(--color-primary-contrast);
+}
+
+.btn-primary:active {
+  background-color: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-secondary-contrast);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secondary-hover);
+  border-color: var(--color-secondary-hover);
+  color: var(--color-secondary-contrast);
+}
+
+.btn-secondary:active {
+  background-color: var(--color-secondary-active);
+  border-color: var(--color-secondary-active);
+}
+
+.btn-success {
+  background-color: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-success-contrast);
+}
+
+.btn-success:hover {
+  background-color: var(--color-success-hover);
+  border-color: var(--color-success-hover);
+  color: var(--color-success-contrast);
+}
+
+.btn-success:active {
+  background-color: var(--color-success-active);
+  border-color: var(--color-success-active);
+}
+
+.btn-info {
+  background-color: var(--color-info);
+  border-color: var(--color-info);
+  color: var(--color-info-contrast);
+}
+
+.btn-info:hover {
+  background-color: var(--color-info-hover);
+  border-color: var(--color-info-hover);
+  color: var(--color-info-contrast);
+}
+
+.btn-warning {
+  background-color: var(--color-warning);
+  border-color: var(--color-warning);
+  color: var(--color-warning-contrast);
+}
+
+.btn-warning:hover {
+  background-color: var(--color-warning-hover);
+  border-color: var(--color-warning-hover);
+  color: var(--color-warning-contrast);
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-danger-contrast);
+}
+
+.btn-danger:hover {
+  background-color: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
+  color: var(--color-danger-contrast);
+}
+
+.btn-dark {
+  background-color: var(--color-dark);
+  border-color: var(--color-dark);
+  color: var(--color-dark-contrast);
+}
+
+.btn-dark:hover {
+  background-color: var(--color-dark-hover);
+  border-color: var(--color-dark-hover);
+  color: var(--color-dark-contrast);
+}
+
+.btn-default {
+  background-color: var(--color-bg-muted);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.btn-default:hover {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.btn-outline-primary {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.btn-outline-secondary {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.btn-outline-secondary:hover {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-secondary-contrast);
+}
+
+.btn-sm {
+  min-height: var(--control-height-sm);
+  padding: 0.25rem 0.5rem;
+  font-size: var(--font-size-xs);
+}
+
+.btn-lg {
+  min-height: var(--control-height-lg);
+  padding: 0.5rem 1rem;
+  font-size: var(--font-size-base);
+}
+
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+
+/* Campos de entrada y controles de formulario rectangulares */
+.form-group {
+  margin-bottom: var(--space-4);
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.form-hint {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.form-error {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0.375rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-surface);
+  background-image: none;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-none);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.form-control::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+.form-control:focus {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-primary);
+  outline: 0;
+  box-shadow: 0 0 0 2px var(--color-focus-outline);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.form-control.is-invalid {
+  border-color: var(--color-danger);
+}
+
+.form-control.is-invalid:focus {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 2px var(--color-danger-outline);
+}
+
+.form-control-sm {
+  min-height: var(--control-height-sm);
+  padding: 0.25rem 0.5rem;
+  font-size: var(--font-size-xs);
+}
+
+.form-control-lg {
+  min-height: var(--control-height-lg);
+  padding: 0.5rem 1rem;
+  font-size: var(--font-size-base);
+}
+
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2rem;
+  background-color: var(--color-bg-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23212529' d='M2 4l4 4 4-4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 12px 12px;
+  cursor: pointer;
+}
+
+.form-textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+/* Grupos de entrada con prefijos o botones acoplados */
+.input-group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.input-group > .form-control {
+  position: relative;
+  flex: 1 1 auto;
+  width: 1%;
+  min-width: 0;
+}
+
+.input-group > .form-control:focus {
+  z-index: 2;
+}
+
+.input-group-text {
+  display: flex;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  text-align: center;
+  white-space: nowrap;
+  background-color: var(--color-bg-subtle);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-none);
+}
+
+.input-group > .input-group-text:first-child {
+  border-right: 0;
+}
+
+.input-group > .btn:last-child,
+.input-group > .input-group-text:last-child {
+  border-left: 0;
+}
+
+/* Casillas de verificacion y selector de color rectangulares */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 1.5rem;
+  margin-bottom: var(--space-2);
+}
+
+.form-check-input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  background-color: var(--color-bg-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-none);
+  cursor: pointer;
+  position: relative;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.form-check-input[type='checkbox']:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--color-primary-contrast);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.form-check-input[type='radio']:checked::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-primary-contrast);
+}
+
+.form-check-input:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.form-check-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.form-color {
+  width: 44px;
+  height: var(--control-height);
+  padding: 2px;
+  background-color: var(--color-bg-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-none);
+  cursor: pointer;
+}
+
+.form-color::-webkit-color-swatch-wrapper {
+  padding: 0;
+  border-radius: var(--radius-none);
+}
+
+.form-color::-webkit-color-swatch {
+  border: 0;
+  border-radius: var(--radius-none);
+}
+
+/* Etiquetas y alertas rectangulares */
+.badge {
+  display: inline-block;
+  padding: 0.2em 0.45em;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: baseline;
+  border-radius: var(--radius-none);
+}
+
+.badge-primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.badge-secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-secondary-contrast);
+}
+
+.badge-dark {
+  background-color: var(--color-dark);
+  color: var(--color-dark-contrast);
+}
+
+.alert {
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-left-width: var(--border-accent-width);
+  border-radius: var(--radius-none);
+  font-size: var(--font-size-sm);
+}
+
+.alert-info {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-border);
+  border-left-color: var(--color-info);
+  color: var(--color-text-primary);
+}
+
+.alert-danger {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-border);
+  border-left-color: var(--color-danger);
+  color: var(--color-danger);
+}
