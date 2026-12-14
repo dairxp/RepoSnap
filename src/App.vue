@@ -21,6 +21,7 @@ const selectedFormat = ref<CardFormat>('horizontal')
 const selectedStyle = ref<CardStyle>('oscuro')
 const isExporting = ref(false)
 const exportError = ref<string | null>(null)
+const logoSrc = `${import.meta.env.BASE_URL}logo.png`
 
 const selectedStyleOption = computed(() => {
   return (
@@ -116,7 +117,7 @@ async function downloadCardAsPng(): Promise<void> {
   <div class="app-shell">
     <header class="app-navbar">
       <div class="app-brand">
-        <img src="/logo.png" alt="RepoSnap Logo" class="logo-img" />
+        <img :src="logoSrc" alt="RepoSnap Logo" class="logo-img" />
         <span>RepoSnap</span>
       </div>
     </header>

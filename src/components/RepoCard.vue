@@ -46,6 +46,7 @@ const DESCRIPTION_LIMITS: Record<CardFormat, number> = {
 // Referencia expuesta al nodo raiz de la tarjeta para captura con SnapDOM
 const cardRef = ref<HTMLElement | null>(null)
 const hasAvatarError = ref(false)
+const logoSrc = `${import.meta.env.BASE_URL}logo.png`
 
 watch(
   () => props.repository?.owner.avatar_url,
@@ -119,7 +120,7 @@ defineExpose({
           </div>
 
           <div class="repo-card-logo-wrap">
-            <img src="/logo.png" alt="RepoSnap" class="repo-card-logo" />
+            <img :src="logoSrc" alt="RepoSnap" class="repo-card-logo" />
           </div>
         </header>
 
@@ -159,7 +160,7 @@ defineExpose({
         </div>
 
         <div class="repo-card-logo-wrap">
-          <img src="/logo.png" alt="RepoSnap" class="repo-card-logo" />
+          <img :src="logoSrc" alt="RepoSnap" class="repo-card-logo" />
         </div>
       </div>
 
@@ -308,7 +309,7 @@ defineExpose({
       <div class="repo-horizontal-right">
         <div class="repo-brand-bar">
           <div class="repo-card-logo-wrap">
-            <img src="/logo.png" alt="RepoSnap" class="repo-card-logo" />
+            <img :src="logoSrc" alt="RepoSnap" class="repo-card-logo" />
           </div>
         </div>
 
