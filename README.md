@@ -2,7 +2,7 @@
 
 **RepoSnap** es una aplicación web client-side diseñada para generar tarjetas de presentación visuales en formato PNG a partir de repositorios públicos de GitHub, listas para compartir en redes sociales y perfiles profesionales como LinkedIn, X, Instagram y Facebook.
 
-Despliegue activo en GitHub Pages: `https://ajmaquera.github.io/RepoSnap/`
+Despliegue activo en GitHub Pages: `https://dairxp.github.io/RepoSnap/`
 
 ---
 
